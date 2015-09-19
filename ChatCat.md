@@ -7,3 +7,7 @@
 `- views
 ```
 
+## Package.json
+```
+npm init
+```
