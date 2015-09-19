@@ -1,4 +1,4 @@
-## Project setup
+## Project directories
 ```
 /
 |- public
@@ -7,7 +7,7 @@
 `- views
 ```
 
-## Package.json
+## Create package.json
 ```
 npm init
 ```
