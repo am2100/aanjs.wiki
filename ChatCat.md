@@ -1,4 +1,4 @@
-## Project directories
+## Create project directories
 ```
 /
 |- public
