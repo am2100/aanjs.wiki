@@ -212,3 +212,11 @@ if(env === 'development'){
   app.use(session({secret: 'catscanfly'})); // This will trigger the memory leak warning!
 }
 ```
+
+## Create a config module
+Create module directory and `config.js` file.
+```
+app
+ `- config
+     ` config.js
+```
