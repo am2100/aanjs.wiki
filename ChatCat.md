@@ -118,9 +118,9 @@ require('./routes/routes.js')(express, app);
 
 To connect using the shell:
 ```
-mongo ds051553.mongolab.com:51553/chatcat -u <dbuser> -p <dbpassword>
+mongo ds051553.mongolab.com:51553/chatcat -u chatcatuser -p ch@rl13CHARLIE
 ```
 To connect using a driver via the standard URI:
 ```
-mongodb://<dbuser>:<dbpassword>@ds051553.mongolab.com:51553/chatcat
+mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat
 ```
