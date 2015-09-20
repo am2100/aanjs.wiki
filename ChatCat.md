@@ -152,3 +152,16 @@ Enable the session.
 ```js
 app.use(session({secret: 'catscanfly'}));
 ```
+
+## Setting and retrieving session variables
+Set and retrieve session variables in your routes module.
+```js
+routes.get('/setcolor', function(req, res, next){
+  req.session.favColor = 'Red';
+  res.send('Setting favColor');
+})
+
+routes.get('/getcolor', function(req, res, next){
+  res.send('favColor: ' + (req.session.favColor === undefined?'Not found':req.session.favColor));
+})
+```
