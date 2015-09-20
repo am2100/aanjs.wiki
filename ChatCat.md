@@ -116,3 +116,11 @@ db: chatcat<br />
 db username: chatcatuser<br />
 db password: ch@rl13CHARLIE
 
+To connect using the shell:
+```
+mongo ds051553.mongolab.com:51553/chatcat -u <dbuser> -p <dbpassword>
+```
+To connect using a driver via the standard URI:
+```
+mongodb://<dbuser>:<dbpassword>@ds051553.mongolab.com:51553/chatcat
+```
