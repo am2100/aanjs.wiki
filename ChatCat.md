@@ -214,9 +214,11 @@ if(env === 'development'){
 ```
 
 ## Create a config module
-Create module directory and `config.js` file.
+Create module directory, `config.js` file, and two settings files.
 ```
 app
  `- config
-     ` config.js
+     |- config.js
+     |- development.json
+     `- production.json
 ```
