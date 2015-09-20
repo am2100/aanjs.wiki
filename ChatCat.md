@@ -135,6 +135,6 @@ app.use(cookieParser());
 ```
 Install the `cookie-parser` module.
 ```bash
-npm install cookie-parser@1.0.0 --save
+npm install cookie-parser@1.1.0 --save
 ```
 ```
