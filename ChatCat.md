@@ -124,3 +124,17 @@ To connect using a driver via the standard URI:
 ```
 mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat
 ```
+## Session Management
+Add the cookieParser module to `app.js`.
+```js
+var cookieParser = require('cookie-parser');
+```
+Set the app to use the cookieParser.
+```js
+app.use(cookieParser());
+```
+Install the `cookie-parser` module.
+```bash
+npm install cookie-parser@1.0.0 --save
+```
+```
