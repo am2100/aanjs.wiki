@@ -166,7 +166,7 @@ routes.get('/getcolor', function(req, res, next){
 })
 ```
 
-## Create Configurations
+## Create Environment specific configurations
 Add an `env` variable to `app.js`.
 ```js
 var env = process.env.NODE_ENV || 'development';
@@ -186,7 +186,7 @@ if(env === 'development'){
 }
 ```
 
-## Setting NODE_ENV from the command line
+## Specifying your environment at the command line
 ```bash
 export NODE_ENV=production
 node app.js
