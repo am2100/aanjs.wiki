@@ -1,6 +1,6 @@
 ## Create project directories
 ```
-/
+app
 |- public
 |   |- css
 |   `- images
