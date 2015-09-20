@@ -191,6 +191,10 @@ if(env === 'development'){
 export NODE_ENV=production
 node app.js
 ```
+alternatively you can use the `env` command
+```bash
+env NODE_ENV=production node app.js
+```
 
 ## Handling sessions in production
 When you set `NODE_ENV=production`, you will get the following warning:
