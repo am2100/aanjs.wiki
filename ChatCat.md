@@ -11,3 +11,8 @@
 ```
 npm init
 ```
+
+## Install express.js
+```
+npm install express@4.2.0 --save
+```
