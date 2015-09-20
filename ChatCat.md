@@ -1,5 +1,5 @@
 ## Create project directories
-```
+```bash
 /
 |- public
 |   |- css
@@ -8,18 +8,18 @@
 ```
 
 ## Create package.json
-```
+```bash
 npm init
 ```
 
 ## Install express.js
-```
+```bash
 npm install express@4.2.0 --save
 ```
 Use the `--save` switch to add express 4.2.0 to the dependencies section of the `package.json` file.
 
 ## Create app.js in root directory
-```
+```js
 var express = require('express'),
 app = express();
 
@@ -33,12 +33,12 @@ app.listen(3000, function(){
 ```
 
 ## Start app in console
-```
+```bash
 node app.js
 ```
 
 ## Set views directory
-```
+```js
 var path = require('path');
 
 app.set('views', path.join(__dirname, 'views'));
@@ -52,5 +52,6 @@ npm install hogan-express@0.5.2
 ## Set templating engine to use html
 ```js
 app.engine('html', require('hogan-express'));
+app.set('view engine', 'html');
 ```
 This tells the templating engine inside express to use `html` files, and to give responsibility for rendering them to the `hogan-express` module.
