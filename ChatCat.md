@@ -33,6 +33,7 @@ app.listen(3000, function(){
 ```
 
 ## Start app in console
+Check your basic server is working.
 ```bash
 node app.js
 ```
