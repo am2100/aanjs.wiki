@@ -103,3 +103,8 @@ module.exports = function(express, app){
 
   app.use('/', router);
 }
+```
+Replace the routes in your `app.js` file with a call to the new routes module.
+```js
+require('./routes/routes.js')(express, app);
+```
