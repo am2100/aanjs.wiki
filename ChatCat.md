@@ -1,5 +1,5 @@
 ## Create project directories
-```bash
+```
 /
 |- public
 |   |- css
@@ -55,3 +55,8 @@ app.engine('html', require('hogan-express'));
 app.set('view engine', 'html');
 ```
 This tells the templating engine inside express to use `html` files, and to give responsibility for rendering them to the `hogan-express` module.
+
+## Set static assets directory
+```js
+app.use(express.static(path.join(__dirname, 'public')));
+```
