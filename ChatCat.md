@@ -61,3 +61,10 @@ This tells the templating engine inside express to use `html` files, and to give
 ```js
 app.use(express.static(path.join(__dirname, 'public')));
 ```
+
+## Use rendering engine to serve up html
+```js
+app.route('/').get(function(req,res, next){
+  // res.send('<h1>Hello World!</h1>');
+  res.render('index', {})
+})
