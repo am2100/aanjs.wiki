@@ -137,4 +137,18 @@ Install the `cookie-parser` module.
 ```bash
 npm install cookie-parser@1.1.0 --save
 ```
+**N.b.** In versions earlier than express 4.0, the cookie parser module was part of the express package, so if using earlier versions, you don't need to explicitly install the cookie-parser module.
+
+## Install the session module
+Install the `express-session` module.
+```bash
+npm install express-session@1.2.0 --save
+```
+Require the module in `app.js`.
+```js
+var session = require('express-session');
+```
+Enable the session.
+```js
+app.use(session({secret: 'catscanfly'}));
 ```
