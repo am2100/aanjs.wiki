@@ -209,6 +209,6 @@ if(env === 'development'){
   app.use(session({secret: 'catscanfly'}));
 } else {
   // production specific settings
-  app.use(session({secret: 'catscanfly'})); // This will throw the memory leak warning!
+  app.use(session({secret: 'catscanfly'})); // This will trigger the memory leak warning!
 }
 ```
