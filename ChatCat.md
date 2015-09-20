@@ -43,3 +43,14 @@ var path = require('path');
 
 app.set('views', path.join(__dirname, 'views'));
 ```
+
+## Install hogan-express
+```bash
+npm install hogan-express@0.5.2
+```
+
+## Set templating engine to use html
+```js
+app.engine('html', require('hogan-express'));
+```
+This tells the templating engine inside express to use `html` files, and to give responsibility for rendering them to the `hogan-express` module.
