@@ -171,8 +171,24 @@ Add an `env` variable to `app.js`.
 ```js
 var env = process.env.NODE_ENV || 'development';
 ```
-You can log the current mode to the console when you start the server by adding:
+You can log the current mode to the console when you start the server by adding the following code to the `app.listen` callback function:
 ```js
 console.log('Mode: ' + env);
 ```
-to the `app.listen` callback function.
+
+## Loading environment settings
+In your `app.js` file:
+```js
+if(env === 'development'){
+  // use development specific settings
+}else{
+  // use production specific settings
+}
+```
+
+## Setting NODE_ENV from the command line
+```bash
+export NODE_ENV=production
+node app.js
+```
+
