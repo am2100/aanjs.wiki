@@ -192,3 +192,23 @@ export NODE_ENV=production
 node app.js
 ```
 
+## Handling sessions in production
+When you set `NODE_ENV=production`, you will get the following warning:
+```bash
+Warning: connect.session() MemoryStore is not
+designed for a production environment, as it will leak
+memory, and will not scale past a single process.
+```
+The way session data is stored using a combination of cookies and sessions is fine for development on a local machine, but for a production environment we need to store cookie and session data in a MongoDB database.
+
+## Storing production environment session values in a MongoLab database
+First move your session code into your configurations:
+```js
+if(env === 'development'){
+  // development specific settings
+  app.use(session({secret: 'catscanfly'}));
+} else {
+  // production specific settings
+  app.use(session({secret: 'catscanfly'})); // This will throw the memory leak warning!
+}
+```
