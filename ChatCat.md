@@ -165,3 +165,14 @@ routes.get('/getcolor', function(req, res, next){
   res.send('favColor: ' + (req.session.favColor === undefined?'Not found':req.session.favColor));
 })
 ```
+
+## Create Configurations
+Add an `env` variable to `app.js`.
+```js
+var env = process.env.NODE_ENV || 'development';
+```
+You can log the current mode to the console when you start the server by adding:
+```js
+console.log('Mode: ' + env);
+```
+to the `app.listen` callback function.
