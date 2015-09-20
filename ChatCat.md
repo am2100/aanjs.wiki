@@ -77,3 +77,26 @@ app.route('/').get(function(req,res, next){
 ```js
 res.render('index', {title: 'Welcome to Chatcat'});
 ```
+
+## Create a Routes module
+Create module directory and `routes.js` file.
+```
+app
+ `- routes
+     ` routes.js
+```
+Create routes module.
+```js
+module.exports = function(express, app){
+  var router = express.Router();
+
+  router.get('/', function(req, res, next){
+    res.render('index', {title: 'Welcome to ChatCat'});
+  })
+
+  router.get('/chatrooms', function(req, res, next){
+    res.render('chatrooms', {title: 'Chatrooms'});
+  })
+
+  app.use('/', router);
+}
