@@ -109,12 +109,12 @@ Replace the routes in your `app.js` file with a call to the new routes module.
 require('./routes/routes.js')(express, app);
 ```
 ## Set up MongoLab db
-MongoLab username: am2100<br />
-MongoLab password: m1k3lIM@
+**MongoLab username:** am2100<br />
+**MongoLab password:** m1k3lIM@
 
-db: chatcat<br />
-db username: chatcatuser<br />
-db password: ch@rl13CHARLIE
+**db name:** chatcat<br />
+**db username:** chatcatuser<br />
+**db password:** ch@rl13CHARLIE
 
 To connect using the shell:
 ```
