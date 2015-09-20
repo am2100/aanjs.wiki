@@ -85,7 +85,10 @@ app
  `- routes
      ` routes.js
 ```
-Create routes module.
+Create routes module, passing in references to `express` and `app`.<br />
+Use the express Router to manage all your routes. <br />
+Finally tell your app to use your new `router`j for the default path.
+
 ```js
 module.exports = function(express, app){
   var router = express.Router();
