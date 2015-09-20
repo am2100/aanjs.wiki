@@ -16,3 +16,30 @@ npm init
 ```
 npm install express@4.2.0 --save
 ```
+Use the `--save` switch to add express 4.2.0 to the dependencies section of the `package.json` file.
+
+## Create app.js in root directory
+```
+var express = require('express'),
+app = express();
+
+app.route('/').get(function(req,res, next){
+  res.send('<h1>Hello World!</h1>');
+})
+
+app.listen(3000, function(){
+   console.log('ChatCat working on Port 3000');
+})
+```
+
+## Start app in console
+```
+node app.js
+```
+
+## Add path module to app.js and set views directory
+```
+var path = require('path');
+
+app.set('views', path.join(__dirname, 'views'));
+```
