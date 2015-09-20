@@ -37,7 +37,7 @@ app.listen(3000, function(){
 node app.js
 ```
 
-## Add path module to app.js and set views directory
+## Set views directory
 ```
 var path = require('path');
 
