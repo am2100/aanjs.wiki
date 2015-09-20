@@ -68,3 +68,12 @@ app.route('/').get(function(req,res, next){
   // res.send('<h1>Hello World!</h1>');
   res.render('index', {})
 })
+```
+
+## Set a page title programmatically
+```html
+  <title>{{title}}</title>
+```
+```js
+res.render('index', {title: 'Welcome to Chatcat'});
+```
