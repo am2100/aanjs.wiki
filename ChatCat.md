@@ -187,11 +187,12 @@ if(env === 'development'){
 ```
 
 ## Specifying your environment at the command line
+You can set environment for the length of the shell session.
 ```bash
 export NODE_ENV=production
 node app.js
 ```
-alternatively you can use the `env` command
+Alternatively you can use the `env` command to supply the environment variable to the command without setting it for the rest of the shell session
 ```bash
 env NODE_ENV=production node app.js
 ```
