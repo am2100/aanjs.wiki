@@ -248,7 +248,7 @@ if(env === 'development'){
 
 Storing production session data requires our MongoDB and the `connect-mongo` module. 
 ```bash
-npm install connect-mongo --save
+npm install connect-mongo@0.4.1 --save
 ```
 
 Require the module in `app.js`
