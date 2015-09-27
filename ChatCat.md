@@ -218,7 +218,7 @@ app
 ```
 
 Store your session salt and mongoDB URL in your settings files
-```json
+```js
 {
   "dbURL":"mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat",
   "sessionSecret":"jfdioNVOIVOG12857459HIdhvlkdi"
@@ -226,7 +226,7 @@ Store your session salt and mongoDB URL in your settings files
 ```
 
 The config file will require the correct `.json` file based on how the `NODE_ENV` variable is set
-```
+```js
 module.exports = require('./' + process.env.NODE_ENV + '.json');
 ```
 
@@ -236,7 +236,7 @@ var config = require('./config/config.js');
 ```
 
 In `development` mode, use the session salt set in the `development.json` file
-```
+```js
 if(env === 'development'){
   // development specific settings
   app.use(session({secret: config.sessionSecret}));
@@ -244,14 +244,15 @@ if(env === 'development'){
   // production specific settings
   ...
 }
+```
 
 Storing production session data requires our MongoDB and the `connect-mongo` module. 
-```
+```bash
 npm install connect-mongo --save
 ```
 
 Require the module in `app.js`
-```
+```js
 var ConnectMongo = require('connect-mongo')(session);
 ```
 
