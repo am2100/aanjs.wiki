@@ -207,23 +207,69 @@ memory, and will not scale past a single process.
 The way session data is stored using a combination of cookies and sessions is fine for development on a local machine, but for a production environment we need to store cookie and session data in a MongoDB database.
 
 ## Storing production environment session values in a MongoLab database
-First move your session code into your configurations:
-```js
-if(env === 'development'){
-  // development specific settings
-  app.use(session({secret: 'catscanfly'}));
-} else {
-  // production specific settings
-  app.use(session({secret: 'catscanfly'})); // This will trigger the memory leak warning!
-}
-```
 
-## Create a config module
-Create module directory, `config.js` file, and two settings files.
-```
+Create a config module directory, a `config.js` file, and two config settings files.
+```bash
 app
  `- config
      |- config.js
      |- development.json
      `- production.json
+```
+
+Store your session salt and mongoDB URL in your settings files
+```json
+{
+  "dbURL":"mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat",
+  "sessionSecret":"jfdioNVOIVOG12857459HIdhvlkdi"
+}
+```
+
+The config file will require the correct `.json` file based on how the `NODE_ENV` variable is set
+```
+module.exports = require('./' + process.env.NODE_ENV + '.json');
+```
+
+Import your config file into `app.js`
+```js
+var config = require('./config/config.js');
+```
+
+In `development` mode, use the session salt set in the `development.json` file
+```
+if(env === 'development'){
+  // development specific settings
+  app.use(session({secret: config.sessionSecret}));
+} else {
+  // production specific settings
+  ...
+}
+
+Storing production session data requires our MongoDB and the `connect-mongo` module. 
+```
+npm install connect-mongo --save
+```
+
+Require the module in `app.js`
+```
+var ConnectMongo = require('connect-mongo')(session);
+```
+
+The connect-mongo module requires a referrence to the session module, and returns a function.
+
+Now update the production session code in `app.js`. The `stringify` setting ensures all data is sent to the MongoDB as a string.
+```js
+if(env === 'development'){
+  // development specific settings
+  app.use(session({secret: config.sessionSecret}));
+} else {
+  // production specific settings
+  app.use(session({
+    secret: config.sessionSecret,
+    store: new ConnectMongo({
+      url: config.dbURL,
+      stringify: true
+    })
+  }))
+}
 ```
