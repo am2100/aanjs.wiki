@@ -217,7 +217,8 @@ app
      `- production.json
 ```
 
-Store your session salt and mongoDB URL in your settings files
+Store your session salt and mongoDB URL in your settings files.
+**N.b.** Only use alphanumeric characters in your salt!
 ```js
 {
   "dbURL":"mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat",
