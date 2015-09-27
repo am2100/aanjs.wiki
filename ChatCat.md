@@ -217,7 +217,7 @@ app
      `- production.json
 ```
 
-Store your session salt and mongoDB URL in your settings files.
+Store your session salt and mongoDB URL in your settings files.<br />
 **N.b.** Only use alphanumeric characters in your salt!
 ```js
 {
