@@ -278,7 +278,7 @@ npm install connect-mongo@0.4.1 --save
 ```
 ## Failed to load c++ bson extension, using pure JS version
 However, the module may fail to install:
-```
+```bash
 npm WARN package.json chatcat@0.0.1 No repository field.
 npm WARN package.json chatcat@0.0.1 No README data
 |
