@@ -47,7 +47,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 ## Install hogan-express
 ```bash
-npm install hogan-express@0.5.2
+npm install hogan-express@0.5.2 --save
 ```
 
 ## Set templating engine to use html
@@ -277,7 +277,7 @@ The final piece of the puzzle required to store production session data in our M
 npm install connect-mongo@0.4.1 --save
 ```
 ## Failed to load c++ bson extension, using pure JS version
-However, the module may fail to install:
+However, the module may fail to install correctly:
 ```bash
 npm WARN package.json chatcat@0.0.1 No repository field.
 npm WARN package.json chatcat@0.0.1 No README data
@@ -299,4 +299,23 @@ bson.target.mk:83: recipe for target 'Release/obj.target/bson/ext/bson.o' failed
 make: Leaving directory '/home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/bson/build'
 connect-mongo@0.4.1 node_modules/connect-mongo
 └── mongodb@1.3.23 (kerberos@0.0.3, bson@0.2.5)
+```
+
+This is because of an older module within connect-mongo called `bson` which refuses to compile properly.
+
+When you run your app in production, the command line will report:
+```
+Failed to load c++ bson extension, using pure JS version
+Warning: connect.session() MemoryStore is not
+designed for a production environment, as it will leak
+memory, and will not scale past a single process.
+ChatCat working on Port 3000
+Mode: production
+```
+### Install `node-gyp`
+Fix 1
+```
+npm install -g node-gyp &&
+rm -r node_modules/* &&
+npm install
 ```
