@@ -247,19 +247,15 @@ if(env === 'development'){
 }
 ```
 
-Storing production session data requires our MongoDB and the `connect-mongo` module. 
-```bash
-npm install connect-mongo@0.4.1 --save
-```
-
 Require the module in `app.js`
 ```js
 var ConnectMongo = require('connect-mongo')(session);
 ```
 
-The connect-mongo module requires a referrence to the session module, and returns a function.
+The connect-mongo module requires a reference to the session module, and returns a function.
 
 Now update the production session code in `app.js`. The `stringify` setting ensures all data is sent to the MongoDB as a string.
+
 ```js
 if(env === 'development'){
   // development specific settings
@@ -274,4 +270,33 @@ if(env === 'development'){
     })
   }))
 }
+```
+
+The final piece of the puzzle required to store production session data in our MongoDB is the addition of the `connect-mongo` module. 
+```bash
+npm install connect-mongo@0.4.1 --save
+```
+## Failed to load c++ bson extension, using pure JS version
+However, the module may fail to install:
+```
+npm WARN package.json chatcat@0.0.1 No repository field.
+npm WARN package.json chatcat@0.0.1 No README data
+|
+> kerberos@0.0.3 install /home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/kerberos
+> (node-gyp rebuild 2> builderror.log) || (exit 0)
+
+make: Entering directory '/home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/kerberos/build'
+  SOLINK_MODULE(target) Release/obj.target/kerberos.node
+  COPY Release/kerberos.node
+make: Leaving directory '/home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/kerberos/build'
+
+> bson@0.2.5 install /home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/bson
+> (node-gyp rebuild 2> builderror.log) || (exit 0)
+
+make: Entering directory '/home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/bson/build'
+  CXX(target) Release/obj.target/bson/ext/bson.o
+bson.target.mk:83: recipe for target 'Release/obj.target/bson/ext/bson.o' failed
+make: Leaving directory '/home/jim/Documents/aanjs/chatcat/node_modules/connect-mongo/node_modules/mongodb/node_modules/bson/build'
+connect-mongo@0.4.1 node_modules/connect-mongo
+└── mongodb@1.3.23 (kerberos@0.0.3, bson@0.2.5)
 ```
