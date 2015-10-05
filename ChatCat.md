@@ -260,13 +260,16 @@ Now update the production session code in `app.js`. The `stringify` setting ensu
 if(env === 'development'){
   // development specific settings
   app.use(session({
-secret: config.sessionSecret,
+    secret: config.sessionSecret,
     resave: false,
-                   }));
+    saveUninitialized: false
+  }));
 } else {
   // production specific settings
   app.use(session({
     secret: config.sessionSecret,
+    resave: false,
+    saveUninitialized: false,
     store: new ConnectMongo({
       url: config.dbURL,
       stringify: true
