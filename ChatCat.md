@@ -259,7 +259,10 @@ Now update the production session code in `app.js`. The `stringify` setting ensu
 ```js
 if(env === 'development'){
   // development specific settings
-  app.use(session({secret: config.sessionSecret}));
+  app.use(session({
+secret: config.sessionSecret,
+    resave: false,
+                   }));
 } else {
   // production specific settings
   app.use(session({
