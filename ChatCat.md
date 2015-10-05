@@ -175,7 +175,11 @@ var session = require('express-session');
 ```
 Enable the session.
 ```js
-app.use(session({secret: 'catscanfly'}));
+app.use(session({
+  secret: 'catscanfly',
+  resave: false,
+  saveUninitialized: false
+}));
 ```
 
 ## Setting and retrieving session variables
@@ -265,7 +269,11 @@ In `development` mode, use the session salt set in the `development.json` file
 ```js
 if(env === 'development'){
   // development specific settings
-  app.use(session({secret: config.sessionSecret}));
+  app.use(session({
+    secret: config.sessionSecret,
+    resave: false,
+    saveUninitialized: false
+  }));
 } else {
   // production specific settings
   ...
