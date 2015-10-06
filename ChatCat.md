@@ -343,7 +343,7 @@ connect-mongo@0.4.1 node_modules/connect-mongo
 This is because of an older module within connect-mongo called `bson` which refuses to compile properly.
 
 When you run your app in production, the command line will report:
-```
+```bash
 Failed to load c++ bson extension, using pure JS version
 Warning: connect.session() MemoryStore is not
 designed for a production environment, as it will leak
@@ -353,7 +353,7 @@ Mode: production
 ```
 ### Install `node-gyp`
 Fix 1
-```
+```bash
 npm install -g node-gyp &&
 rm -r node_modules/* &&
 npm install
