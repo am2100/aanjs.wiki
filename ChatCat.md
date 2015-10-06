@@ -21,6 +21,8 @@
 * [Storing production environment session values in a MongoLab database](https://github.com/am2100/aanjs/wiki/ChatCat#storing-production-environment-session-values-in-a-mongolab-database)
 * [Failed to load C-bson extension using pure js version](https://github.com/am2100/aanjs/wiki/ChatCat#failed-to-load-c-bson-extension-using-pure-js-version)
 * [Install node gyp](https://github.com/am2100/aanjs/wiki/ChatCat#install-node-gyp)
+* [resave](https://github.com/am2100/aanjs/wiki/ChatCat#resave)
+* [saveUninitialized](https://github.com/am2100/aanjs/wiki/ChatCat#saveuninitialized)
 
 ---
 ## Create project directories
