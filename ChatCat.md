@@ -401,5 +401,41 @@ When our app connects to Facebook for the log in, it needs to store the Facebook
 
 Mongoose provides a straight-forward, schema-based solution to modeling your application data.
 
+To use mongoose.js, call mongoose inside the app.
+```
+var mongoose = require('mongoose').connect(config.dbURL)
+```
+We supply the `config.dbURL` for our MongoLab account to the mongoose `.connect` method so we can directly connect to our database.
+
+### Working with mongoose
+Define a schema. The schema defines the structure within which you want to store your data.
+```
+var userSchema =  mongoose.Schema({
+  username:String,
+  password:String,
+  fullname:String
+})
+```
+
+Turn the schema into a model. We will use the model to interact with the database. The model represents the 'collection' that will appear in the MongoLab database.
+```
+var Person = mongoose.model('users', userSchema);
+```
+
+Create a record. This is an instance of the mongoose model we just created.
+```
+var John = new Person({
+  username:'johndoe',
+  password:'mypassword',
+  fullname:'John Doe'
+})
+```
+
+Save the data into the database
+```
+John.save(funtion(err){
+  console.log('Done!');
+})
+```
 
 <a href="#">Top</a>
