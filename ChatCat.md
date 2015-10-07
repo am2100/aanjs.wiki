@@ -23,6 +23,7 @@
 * [Install node gyp](https://github.com/am2100/aanjs/wiki/ChatCat#install-node-gyp)
 * [resave](https://github.com/am2100/aanjs/wiki/ChatCat#resave)
 * [saveUninitialized](https://github.com/am2100/aanjs/wiki/ChatCat#saveuninitialized)
+* [Modeling application data](https://github.com/am2100/aanjs/wiki/ChatCat#modeling-application-data)
 
 ---
 ## Create project directories
@@ -315,7 +316,7 @@ if(env === 'development'){
 
 The final piece of the puzzle required to store production session data in our MongoDB is the addition of the `connect-mongo` module. 
 ```bash
-npm install connect-mongo@0.4.1 --save
+npm install connect-mongo@0.8.2 --save
 ```
 ## Failed to load c++ bson extension, using pure JS version
 However, the module may fail to install correctly:
@@ -387,5 +388,13 @@ Forces a session that is "uninitialized" to be saved to the store. A session is 
 The default value is `true`, but using the default has been deprecated, as the default will change in the future. Please research into this setting and choose what is appropriate to your use-case.
 
 Note if you are using Session in conjunction with PassportJS, Passport will add an empty Passport object to the session for use after a user is authenticated, which will be treated as a modification to the session, causing it to be saved.
+
+<a href="#">Top</a>
+
+## Modeling application data
+Install `mongoose.js`
+```
+npm install mongoose@4.1.9 --save
+```
 
 <a href="#">Top</a>
