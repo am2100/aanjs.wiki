@@ -397,4 +397,9 @@ Install `mongoose.js`
 npm install mongoose@4.1.9 --save
 ```
 
+When our app connects to Facebook for the log in, it needs to store the Facebook user profile in our MongoLab database. `Mongoose.js` allows us to interact with our MongoLab account.
+
+Mongoose provides a straight-forward, schema-based solution to modeling your application data.
+
+
 <a href="#">Top</a>
