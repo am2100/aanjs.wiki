@@ -387,3 +387,5 @@ Forces a session that is "uninitialized" to be saved to the store. A session is 
 The default value is `true`, but using the default has been deprecated, as the default will change in the future. Please research into this setting and choose what is appropriate to your use-case.
 
 Note if you are using Session in conjunction with PassportJS, Passport will add an empty Passport object to the session for use after a user is authenticated, which will be treated as a modification to the session, causing it to be saved.
+
+<a href="#">Top</a>
