@@ -393,7 +393,7 @@ Note if you are using Session in conjunction with PassportJS, Passport will add 
 
 ## Modeling application data
 Install `mongoose.js`
-```
+```bash
 npm install mongoose@4.1.9 --save
 ```
 
@@ -402,14 +402,14 @@ When our app connects to Facebook for the log in, it needs to store the Facebook
 Mongoose provides a straight-forward, schema-based solution to modeling your application data.
 
 To use mongoose.js, call mongoose inside the app.
-```
+```js
 var mongoose = require('mongoose').connect(config.dbURL)
 ```
 We supply the `config.dbURL` for our MongoLab account to the mongoose `.connect` method so we can directly connect to our database.
 
 ### Working with mongoose
 Define a schema. The schema defines the structure within which you want to store your data.
-```
+```js
 var userSchema =  mongoose.Schema({
   username:String,
   password:String,
@@ -418,12 +418,12 @@ var userSchema =  mongoose.Schema({
 ```
 
 Turn the schema into a model. We will use the model to interact with the database. The model represents the 'collection' that will appear in the MongoLab database.
-```
+```js
 var Person = mongoose.model('users', userSchema);
 ```
 
 Create a record. This is an instance of the mongoose model we just created.
-```
+```js
 var John = new Person({
   username:'johndoe',
   password:'mypassword',
@@ -432,7 +432,7 @@ var John = new Person({
 ```
 
 Save the data into the database
-```
+```js
 John.save(funtion(err){
   console.log('Done!');
 })
