@@ -357,7 +357,7 @@ Mode: production
 ### Install `node-gyp`
 This fix worked for me.
 ```bash
-npm install -g node-gyp &&
+sudo npm install -g node-gyp &&
 rm -r node_modules/* &&
 npm install
 ```
