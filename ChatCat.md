@@ -144,16 +144,19 @@ require('./routes/routes.js')(express, app);
 
 **db name:** chatcat<br />
 **db username:** chatcatuser<br />
-**db password:** ch@rl13CHARLIE
+**db password:** charl13CHARLIE
 
 To connect using the shell:
 ```
-mongo ds051553.mongolab.com:51553/chatcat -u chatcatuser -p ch@rl13CHARLIE
+mongo ds051553.mongolab.com:51553/chatcat -u chatcatuser -p charl13CHARLIE
 ```
 To connect using a driver via the standard URI:
 ```
-mongodb://chatcatuser:ch@rl13CHARLIE@ds051553.mongolab.com:51553/chatcat
+mongodb://chatcatuser:charl13CHARLIE@ds051553.mongolab.com:51553/chatcat
 ```
+
+<a href="#">Top</a>
+
 ## Session Management
 Add the cookieParser module to `app.js`.
 ```js
@@ -168,6 +171,8 @@ Install the `cookie-parser` module.
 npm install cookie-parser@1.1.0 --save
 ```
 **N.b.** In versions earlier than express 4.0, the cookie parser module was part of the express package, so if using earlier versions, you don't need to explicitly install the cookie-parser module.
+
+<a href="#">Top</a>
 
 ## Install the session module
 Install the `express-session` module.
