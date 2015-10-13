@@ -137,6 +137,8 @@ Replace the routes in your `app.js` file with a call to the new routes module.
 require('./routes/routes.js')(express, app);
 ```
 ## Set up MongoLab db
+**N.b.** Do not use `@` symbols in your database password.
+
 **MongoLab username:** am2100<br />
 **MongoLab password:** m1k3lIM@
 
