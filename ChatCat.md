@@ -433,7 +433,7 @@ var John = new Person({
 
 Save the data into the database
 ```js
-John.save(funtion(err){
+John.save(function(err){
   console.log('Done!');
 })
 ```
