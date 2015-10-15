@@ -24,6 +24,7 @@
 * [resave](https://github.com/am2100/aanjs/wiki/ChatCat#resave)
 * [saveUninitialized](https://github.com/am2100/aanjs/wiki/ChatCat#saveuninitialized)
 * [Modeling application data](https://github.com/am2100/aanjs/wiki/ChatCat#modeling-application-data)
+* [Avoiding multiple connections to your mongo db](https://github.com/am2100/aanjs/wiki/ChatCat#avoiding-multiple-connections-to-your-mongo-db)
 
 ---
 ## Create project directories
@@ -442,6 +443,19 @@ Save the data into the database
 ```js
 John.save(function(err){
   console.log('Done!');
+})
+```
+
+<a href="#">Top</a>
+
+### Avoiding multiple connections to your mongo db
+Up until now the we have used the `url: config.dbURL` property on the `ConnectMongo` object to open a database connection in order to store our session variables in our MongoLab database. However, the mongoose object opens its own connection to the database. To use the same connection to the database in our production environment when we need to store session information, we change the connection information in the `ConnectMongo` object to use the mongoose connection.
+
+```js
+store: new ConnectMongo({
+  // url: config.dbURL,
+  mongooseConnection: mongoose.connections[0],
+  stringify: true
 })
 ```
 
